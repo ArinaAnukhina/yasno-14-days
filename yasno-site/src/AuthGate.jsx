@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import './auth.css';
+import FamilySetup from './FamilySetup';
 
 export default function AuthGate({ children }) {
   const [session, setSession] = useState(null);
@@ -129,6 +130,7 @@ export default function AuthGate({ children }) {
         <button onClick={signOut} disabled={busy}>{busy ? 'Выходим…' : 'Выйти'}</button>
       </div>
       {error && <div className="auth-global-error" role="alert">{error}</div>}
+      <FamilySetup user={session.user} />
       {children}
     </div>
   );
